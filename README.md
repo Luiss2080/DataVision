@@ -23,18 +23,36 @@ ningún servidor y, hoy, es un prototipo sin tests ni CI.
 
 ## 🎬 Vista rápida
 
-No hay capturas: la app necesita Streamlit y sus dependencias, que no se instalaron para este
-README, así que preferimos no mostrar imágenes que no sean reales. Este es el flujo de uso tal
-como lo implementa `interfaz/interfaz_streamlit.py`:
+Este es el flujo de uso (imágenes en [Capturas](#-capturas)), tal como lo implementa `interfaz/interfaz_streamlit.py`:
 
 ```text
-python main.py  ->  http://localhost:8501
+streamlit run interfaz/interfaz_streamlit.py  ->  http://localhost:8501
  |
  |- Barra lateral: subir .csv / .xlsx / .xls, o "Datos Demo", o descargar una plantilla CSV
  |- Pantalla de inicio: botón "Iniciar con datos de ejemplo" (datos/ejemplos/empleados.csv)
  `- Con datos cargados, 5 pestañas:
       Vista General | Estadísticas | Correlaciones | Gráficas | Limpieza
 ```
+
+## 📱 Capturas
+
+Capturas reales de la app en el navegador con el dataset de ejemplo `datos/ejemplos/empleados.csv`.
+
+<table>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/inicio.png" width="400" alt="Pantalla de inicio con la barra lateral de carga y el botón Iniciar con datos de ejemplo" /><br /><sub>Pantalla de inicio</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/vista-general.png" width="400" alt="Vista General con 30 filas, 9 columnas y vista previa de la tabla" /><br /><sub>Vista General: métricas y vista previa</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/estadisticas.png" width="400" alt="Tabla de estadísticas descriptivas y detalle de la columna edad" /><br /><sub>Estadísticas descriptivas y detalle por columna</sub></td>
+    <td align="center" valign="top"><img src="docs/screenshots/correlaciones.png" width="400" alt="Mapa de calor de correlaciones entre edad, salario, experiencia y desempeño" /><br /><sub>Matriz de correlación</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><img src="docs/screenshots/graficas.png" width="400" alt="Histograma de la columna edad con selectores de columna, subtipo y tipo de gráfica" /><br /><sub>Gráficas interactivas: distribución de la edad</sub></td>
+  </tr>
+</table>
+
+> Se tomaron con el navegador en modo oscuro. En modo claro, varios botones y avisos de la app quedan con texto blanco sobre fondo claro y no se leen.
 
 ## ✨ Características
 
@@ -106,13 +124,14 @@ docs/tutorial-ejecucion.md, QUICKSTART.md, CHANGELOG.md
    ```
 3. Arranca la app (abre `http://localhost:8501`):
    ```bash
-   python main.py
-   # o directamente:
    streamlit run interfaz/interfaz_streamlit.py
    ```
 
-> No se ejecutó la aplicación al preparar este README (Streamlit no estaba instalado): los
-> comandos salen de `main.py`, `requirements.txt` y el `Dockerfile`, no de una corrida verificada.
+> Verificado en Linux con Python 3.12, Streamlit 1.69.0, pandas 2.3.3, NumPy 1.26.4 y pyarrow 20.0.0.
+>
+> - `python main.py` también arranca la aplicación.
+> - Si las tablas muestran `pyarrow requires NumPy 2.0 or newer`, ejecuta `pip install "pyarrow<21"`:
+>   es el límite que ya fijan `requirements.txt` y `requirements_simple.txt`.
 
 <details>
 <summary>Docker</summary>
