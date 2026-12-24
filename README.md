@@ -10,9 +10,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -23,7 +24,28 @@ ningún servidor y, hoy, es un prototipo sin tests ni CI.
 
 ## 🎬 Vista rápida
 
-Este es el flujo de uso (imágenes en [Capturas](#-capturas)), tal como lo implementa `interfaz/interfaz_streamlit.py`:
+Capturas reales de la app en el navegador con el dataset de ejemplo `datos/ejemplos/empleados.csv`.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Pantalla de inicio con la barra lateral de carga y el botón Iniciar con datos de ejemplo" /></a><br /><sub>Pantalla de inicio</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/vista-general.png"><img src="docs/screenshots/vista-general.png" width="100%" alt="Vista General con 30 filas, 9 columnas y vista previa de la tabla" /></a><br /><sub>Vista General: métricas y vista previa</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/estadisticas.png"><img src="docs/screenshots/estadisticas.png" width="100%" alt="Tabla de estadísticas descriptivas y detalle de la columna edad" /></a><br /><sub>Estadísticas descriptivas y detalle por columna</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/correlaciones.png"><img src="docs/screenshots/correlaciones.png" width="100%" alt="Mapa de calor de correlaciones entre edad, salario, experiencia y desempeño" /></a><br /><sub>Matriz de correlación</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/graficas.png"><img src="docs/screenshots/graficas.png" width="100%" alt="Histograma de la columna edad con selectores de columna, subtipo y tipo de gráfica" /></a><br /><sub>Gráficas interactivas: distribución de la edad</sub></td>
+  </tr>
+</table>
+
+> Se tomaron con el navegador en modo oscuro. En modo claro, varios botones y avisos de la app quedan con texto blanco sobre fondo claro y no se leen.
+
+Este es el flujo de uso (imágenes en [Capturas](#-vista-rápida)), tal como lo implementa `interfaz/interfaz_streamlit.py`:
 
 ```text
 streamlit run interfaz/interfaz_streamlit.py  ->  http://localhost:8501
@@ -33,26 +55,6 @@ streamlit run interfaz/interfaz_streamlit.py  ->  http://localhost:8501
  `- Con datos cargados, 5 pestañas:
       Vista General | Estadísticas | Correlaciones | Gráficas | Limpieza
 ```
-
-## 📱 Capturas
-
-Capturas reales de la app en el navegador con el dataset de ejemplo `datos/ejemplos/empleados.csv`.
-
-<table>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/inicio.png" width="400" alt="Pantalla de inicio con la barra lateral de carga y el botón Iniciar con datos de ejemplo" /><br /><sub>Pantalla de inicio</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/vista-general.png" width="400" alt="Vista General con 30 filas, 9 columnas y vista previa de la tabla" /><br /><sub>Vista General: métricas y vista previa</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/estadisticas.png" width="400" alt="Tabla de estadísticas descriptivas y detalle de la columna edad" /><br /><sub>Estadísticas descriptivas y detalle por columna</sub></td>
-    <td align="center" valign="top"><img src="docs/screenshots/correlaciones.png" width="400" alt="Mapa de calor de correlaciones entre edad, salario, experiencia y desempeño" /><br /><sub>Matriz de correlación</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top"><img src="docs/screenshots/graficas.png" width="400" alt="Histograma de la columna edad con selectores de columna, subtipo y tipo de gráfica" /><br /><sub>Gráficas interactivas: distribución de la edad</sub></td>
-  </tr>
-</table>
-
-> Se tomaron con el navegador en modo oscuro. En modo claro, varios botones y avisos de la app quedan con texto blanco sobre fondo claro y no se leen.
 
 ## ✨ Características
 
@@ -171,6 +173,10 @@ la app y subir archivos.
 - Sin tests, sin CI, y `requirements.txt` mezcla dependencias de ejecución con herramientas de
   desarrollo. La versión aparece como 2.0.1 en `main.py`/`CHANGELOG.md` y como 1.0.0 en el texto de
   `--info`.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
