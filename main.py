@@ -190,7 +190,7 @@ Instalar dependencias:
     """)
 
 
-def verificar_dependencias():
+def mostrar_estado_dependencias():
     """Verifica si las dependencias están instaladas."""
     dependencias = {
         'streamlit': '1.28.0',
@@ -259,7 +259,7 @@ def main():
     if args.info:
         mostrar_informacion_proyecto()
     elif args.check:
-        verificar_dependencias()
+        mostrar_estado_dependencias()
 
 
 if __name__ == "__main__":
